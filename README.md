@@ -1,28 +1,27 @@
-proyecto-integrador-bd2-jardineria/
-│
-├── README.md
-│
-├── 01_EA1_Modelo_Estrella/
-│   ├── Evidencia de Aprendizaje 1 - Modelo Estrella Jardinería.pdf
-│   └── Script_ACti_1.sql
-│
-├── 02_BASE DE DATOS DE STAGING/
-│   ├── Evidencia de Aprendizaje 2 - Base de Datos Staging.pdf
-│   ├── EA2_Staging_Jardineria.sql
-│   └── Base_de_datos/
-│       ├── jardineria.bak
-│       └── jardineria_staging.bak
-│
-├── 03_Datamart_final/
-│   ├── 01_ETL_Jardineria_Completo.sql
-│   ├── 02_extraccion_desde_jardineria_hacia_jardineria_staging.sql
-│   ├── 3_4_Transormacion_y_carga_datamart.sql
-│   ├── backup.sql
-│   ├── datamart_Leicin.pdf
-│   ├── jardineria.bak
-│   ├── jardineria_dm.bak
-│   └── jardineria_staging.bak
-│
-└── 04_EA4_Pruebas_Calidad_Datos/
-    ├── script_de_pruebas_exhaustivas_de_calidad.sql
-    └── EA4_Integracionfinal.pdf
+# Proyecto Integrador - Bases de Datos II: Data Mart Jardinería
+
+**Institución:** Institución Universitaria Digital de Antioquia (IU Digital)  
+**Facultad:** Facultad de Ingeniería — Ingeniería de Software y Datos  
+**Asignatura:** Bases de Datos II (`PREICA2602B020061`)  
+**Autor:** Leicin Estiven Perea Mena  
+**Docente:** Carolina Márquez  
+**Motor de Base de Datos:** Microsoft SQL Server  
+
+---
+
+## Descripción General
+
+Este repositorio consolida las cuatro evidencias de aprendizaje correspondientes al diseño, extracción, transformación, carga (ETL) y aseguramiento de calidad de datos para la solución de Inteligencia de Negocios (**Data Mart Jardinería**), construida a partir del sistema transaccional (`jardineria`) mediante una arquitectura de tres capas (`OLTP -> Staging -> Data Mart`).
+
+```text
++-----------------------+      +---------------------------+      +-------------------------+
+|   jardineria (OLTP)   | ---> | jardineria_staging (Capa) | ---> | DM_Jardineria (Estrella)|
+|  8 tablas relacionales|      |  8 tablas espejo + audit  |      | Fact_Ventas + 3 Dim     |
++-----------------------+      +---------------------------+      +-------------------------+
+
+                                                                               |
+                                                                               v
+                                                                  +-------------------------+
+                                                                  | Pruebas Calidad (EA4)   |
+                                                                  | Auditoría y Saneamiento |
+                                                                  +-------------------------+
